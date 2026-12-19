@@ -37,5 +37,5 @@ jobs:
           app=build/电脑瘦身.app
           plutil -lint "$app/Contents/Info.plist"
           test -s "$app/Contents/Resources/AppIcon.icns"
-          lipo -verify_arch arm64 "$app/Contents/MacOS/SlimApp"
+          lipo "$app/Contents/MacOS/SlimApp" -verify_arch arm64
           codesign --verify --strict --verbose=2 "$app"

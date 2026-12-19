@@ -4,18 +4,15 @@
 
 **macOS 14+ · Apple 芯片 · SwiftUI · [MIT](LICENSE)**
 
+[**下载 MacSlim v1.2.0 应用包**](https://github.com/liubaobao992-ai/MacSlim/releases/download/v1.2.0/MacSlim-1.2.0-macOS-arm64.zip) · [最新版本与校验文件](https://github.com/liubaobao992-ai/MacSlim/releases/latest)
+
 ![目录排行、占用明细与本次扫描概况](docs/images/overview.png)
 
 图中使用虚构路径和容量。另见[扫描位置](docs/images/welcome.png)、[深色模式下的文件建议](docs/images/detail-dark.png)和[复核窗口](docs/images/review.png)。
 
 ## 快速开始
 
-在安装了 macOS SDK 和 Swift 5.10 或更高版本的 Mac 上，进入源码根目录运行以下命令。项目没有第三方包依赖。
-
-```bash
-bash scripts/build.sh
-open 'build/电脑瘦身.app'
-```
+**安装应用**　解压下载的应用包，将「电脑瘦身.app」拖到「应用程序」文件夹。v1.2.0 使用本机临时签名，未经 Apple 公证，macOS 可能限制打开。
 
 第一次使用可以先选「下载」，点「开始扫描」，再从「目录排行」进入占用最高的文件夹。**只想知道空间用在哪里，看到扫描结果就可以停下。** 初始没有任何勾选，点一行只查看详情。只有在复核窗口确认后，应用才会将所选项移到系统废纸篓。
 
@@ -26,6 +23,15 @@ open 'build/电脑瘦身.app'
 | 返回上一级或上次单独扫描前的位置 | ⌘[ |
 | 重新扫描当前范围 | ⌘R |
 | 清除搜索、取消扫描或退出复核 | Esc |
+
+### 从源码构建
+
+在安装了 macOS SDK 和 Swift 5.10 或更高版本的 Mac 上，进入源码根目录运行以下命令。项目没有第三方包依赖。
+
+```bash
+bash scripts/build.sh
+open 'build/电脑瘦身.app'
+```
 
 ## 先找占用大的目录
 
