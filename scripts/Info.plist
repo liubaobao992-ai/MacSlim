@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>local.macslim.SlimApp</string>
+    <key>CFBundleName</key>
+    <string>电脑瘦身</string>
+    <key>CFBundleDisplayName</key>
+    <string>电脑瘦身</string>
+    <key>CFBundleExecutable</key>
+    <string>SlimApp</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon.icns</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.2.0</string>
+    <key>CFBundleVersion</key>
+    <string>3</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>zh_CN</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>zh-Hans</string>
+    </array>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>本地文件夹</string>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+            <key>LSHandlerRank</key>
+            <string>Alternate</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>public.folder</string>
+            </array>
+        </dict>
+    </array>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>扫描“下载”文件夹的本地占用，核对重复文件，并在你复核确认后将所选项移到废纸篓。</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>统计桌面文件的本地占用，核对重复文件，并在你复核确认后将所选项移到废纸篓。</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>扫描“文稿”文件夹的本地占用，核对重复文件，并在你复核确认后将所选项移到废纸篓。</string>
+    <key>NSRemovableVolumesUsageDescription</key>
+    <string>扫描你选择的外接本地文件夹，统计文件占用。</string>
+</dict>
+</plist>

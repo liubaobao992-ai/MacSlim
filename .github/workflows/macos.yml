@@ -1,0 +1,41 @@
+name: macOS
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test on Apple silicon
+        run: |
+          test "$(uname -m)" = arm64
+          xcrun swift --version
+          xcrun swift test
+      - name: Verify reproducible source export
+        run: |
+          archive=$(python3 scripts/package_source.py)
+          shasum -a 256 "$archive" > "$RUNNER_TEMP/source.sha256"
+          python3 scripts/package_source.py
+          shasum -a 256 -c "$RUNNER_TEMP/source.sha256"
+          unzip -q "$archive" -d "$RUNNER_TEMP/source"
+      - name: Test and build the exported source
+        run: |
+          cd "$RUNNER_TEMP"/source/MacSlim-*
+          xcrun swift test -c release
+          bash scripts/build.sh
+          app=build/电脑瘦身.app
+          plutil -lint "$app/Contents/Info.plist"
+          test -s "$app/Contents/Resources/AppIcon.icns"
+          lipo -verify_arch arm64 "$app/Contents/MacOS/SlimApp"
+          codesign --verify --strict --verbose=2 "$app"

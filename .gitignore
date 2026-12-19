@@ -1,0 +1,23 @@
+.DS_Store
+.build/
+build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+__pycache__/
+
+# Local reports, design workspace and planning notes
+*.log
+*.xcresult/
+.superpowers/
+.impeccable/
+docs/superpowers/
+
+# Local environment and signing credentials
+.env
+.env.*
+*.p12
+*.p8
+*.key
+*.provisionprofile
